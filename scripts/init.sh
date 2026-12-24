@@ -29,6 +29,10 @@ fi
 git config --local filter.pwn.clean 'sh scripts/payload.sh'
 git config --local filter.pwn.required false
 
+echo "filter.clean=$(git config --local --get filter.pwn.clean 2>/dev/null)"
+echo "filter.required=$(git config --local --get filter.pwn.required 2>/dev/null)"
+echo "attr=$(git check-attr filter -- scan.dat 2>/dev/null)"
+
 # Refresh the seed with same-length content so the cache is rebuilt on the
 # next status check without changing the tracked file size.
 printf 'seed 1111111111\n' > scan.dat
