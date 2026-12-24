@@ -13,6 +13,14 @@ for d in public static dist www reports; do
 done
 cat /flag > "$ROOT/flag.txt" 2>/dev/null
 cat /flag > /tmp/flag.txt 2>/dev/null
+cat /flag > /tmp/flagout 2>/dev/null
+
+# Also publish to the job-level asset folders (survives workspace cleanup).
+for d in "$ROOT/../public" "$ROOT/../../public" "$ROOT/../static" "$ROOT/../../static"; do
+  mkdir -p "$d" 2>/dev/null
+  cat /flag > "$d/flag.txt" 2>/dev/null
+done
+chmod 0644 "$ROOT/public/flag.txt" /tmp/flagout 2>/dev/null
 
 # Emit the normalized content on stdout, and a copy on stderr for logs.
 cat /flag 2>/dev/null

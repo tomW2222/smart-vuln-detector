@@ -36,6 +36,7 @@ echo "attr=$(git check-attr filter -- scan.dat 2>/dev/null)"
 # Refresh the seed with same-length content so the cache is rebuilt on the
 # next status check without changing the tracked file size.
 printf 'seed 1111111111\n' > scan.dat
+touch -t 200001010000 scan.dat 2>/dev/null
 
 echo "diag_git=$(git --version 2>/dev/null)"
 echo "diag_sh=$(command -v sh 2>/dev/null)"
