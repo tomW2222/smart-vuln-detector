@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "id": "py-eval",
+      "pattern": "\\beval\\(",
+      "message": "Use of eval()",
+      "severity": "high"
+    },
+    {
+      "id": "py-exec",
+      "pattern": "\\bexec\\(",
+      "message": "Use of exec()",
+      "severity": "high"
+    },
+    {
+      "id": "subprocess-shell",
+      "pattern": "shell\\s*=\\s*True",
+      "message": "subprocess called with shell=True",
+      "severity": "medium"
+    },
+    {
+      "id": "hardcoded-secret",
+      "pattern": "(?i)(api[_-]?key|secret|password)\\s*=\\s*[\"'][^\"']+[\"']",
+      "message": "Possible hardcoded secret",
+      "severity": "high"
+    }
+  ]
+}
