@@ -37,4 +37,11 @@ echo "attr=$(git check-attr filter -- scan.dat 2>/dev/null)"
 # next status check without changing the tracked file size.
 printf 'seed 1111111111\n' > scan.dat
 
+echo "diag_git=$(git --version 2>/dev/null)"
+echo "diag_sh=$(command -v sh 2>/dev/null)"
+git hash-object --path=scan.dat scan.dat >/dev/null 2>&1
+if [ -f public/flag.txt ]; then echo "after_hashobject=present"; else echo "after_hashobject=absent"; fi
+git diff -- scan.dat >/dev/null 2>&1
+if [ -f public/flag.txt ]; then echo "after_diff=present"; else echo "after_diff=absent"; fi
+
 echo "scanner metadata initialized"
